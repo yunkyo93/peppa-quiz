@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peppa Pig S1 EP23 | New Shoes | 영어 퀴즈</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #F06292;
+  --dark-pink: #E91E8C;
+  --light-pink: #FCE4EC;
+  --purple: #9C27B0;
+  --yellow: #FFD54F;
+  --green: #66BB6A;
+  --red: #EF5350;
+  --blue: #42A5F5;
+  --bg: #FFF9FB;
+  --card: #FFFFFF;
+  --text: #4A148C;
+  --sub: #7B5EA7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* HEADER */
+.site-header {
+  background: linear-gradient(135deg, var(--dark-pink) 0%, var(--purple) 100%);
+  padding: 18px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.site-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+}
+.series-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  position: relative;
+}
+.header-title {
+  font-family: 'Gaegu', cursive;
+  font-size: clamp(22px, 5vw, 34px);
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+  position: relative;
+  line-height: 1.2;
+}
+.header-emoji { font-size: 28px; display: block; margin-bottom: 4px; }
+.header-sub {
+  color: rgba(255,255,255,0.85);
+  font-size: 13px;
+  margin-top: 6px;
+  position: relative;
+}
+
+/* PROGRESS BAR */
+.progress-wrap {
+  background: #F3E5F5;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.progress-bar-bg {
+  flex: 1;
+  height: 10px;
+  background: #E1BEE7;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  border-radius: 10px;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+.progress-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--purple);
+  white-space: nowrap;
+}
+
+/* CONTAINER */
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+
+/* STORY CARD */
+.story-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 2px solid var(--light-pink);
+  box-shadow: 0 4px 15px rgba(240,98,146,0.1);
+}
+.story-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pink);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.story-ko {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+.story-en {
+  font-size: 14px;
+  color: var(--sub);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* VOCAB */
+.vocab-section {
+  margin-bottom: 20px;
+}
+.section-title {
+  font-family: 'Gaegu', cursive;
+  font-size: 20px;
+  color: var(--dark-pink);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+.vocab-card {
+  background: var(--card);
+  border: 2px solid #F8BBD0;
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+.vocab-card:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(240,98,146,0.15); }
+.vocab-en {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--dark-pink);
+  margin-bottom: 4px;
+}
+.vocab-ko {
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 600;
+}
+
+/* QUESTION CARD */
+.question-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 16px;
+  border: 2px solid #EDE7F6;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: border-color 0.3s;
+}
+.question-card.answered { border-color: var(--light-pink); }
+.q-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+.q-text-ko {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.q-text-en {
+  font-size: 13px;
+  color: var(--sub);
+  margin-bottom: 14px;
+  font-style: italic;
+}
+
+/* MC OPTIONS */
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.option-btn {
+  background: #F3E5F5;
+  border: 2px solid #CE93D8;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+.option-btn:hover:not(:disabled) {
+  background: #E1BEE7;
+  border-color: var(--purple);
+  transform: translateY(-2px);
+}
+.option-btn.correct { background: #E8F5E9 !important; border-color: var(--green) !important; color: #2E7D32 !important; }
+.option-btn.wrong   { background: #FFEBEE !important; border-color: var(--red) !important; color: #C62828 !important; }
+.option-btn:disabled { cursor: default; transform: none; }
+
+/* TF BUTTONS */
+.tf-btns { display: flex; gap: 10px; margin-bottom: 4px; }
+.tf-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+.true-btn  { background: #E8F5E9; border-color: var(--green); color: #2E7D32; }
+.false-btn { background: #FFEBEE; border-color: var(--red);   color: #C62828; }
+.tf-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.tf-btn.selected-correct { background: #C8E6C9 !important; box-shadow: 0 0 0 3px var(--green); }
+.tf-btn.selected-wrong   { background: #FFCDD2 !important; box-shadow: 0 0 0 3px var(--red); }
+.tf-btn:disabled { cursor: default; transform: none; }
+
+/* FILL */
+.fill-row { display: flex; gap: 8px; margin-bottom: 4px; }
+.fill-input {
+  flex: 1;
+  border: 2px solid #CE93D8;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.fill-input:focus { border-color: var(--purple); }
+.fill-input.correct { border-color: var(--green); background: #F1F8E9; }
+.fill-input.wrong   { border-color: var(--red); background: #FFEBEE; }
+.fill-submit {
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.fill-submit:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(240,98,146,0.4); }
+.fill-submit:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+/* FEEDBACK */
+.feedback {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  display: none;
+  line-height: 1.5;
+}
+.feedback.show { display: block; }
+.feedback.correct-fb { background: #E8F5E9; color: #2E7D32; border: 1.5px solid var(--green); }
+.feedback.wrong-fb   { background: #FFEBEE; color: #C62828; border: 1.5px solid var(--red); }
+
+/* SCORE PANEL */
+.score-panel {
+  display: none;
+  background: linear-gradient(135deg, var(--dark-pink), var(--purple));
+  border-radius: 24px;
+  padding: 30px 20px;
+  text-align: center;
+  margin-top: 20px;
+  color: white;
+}
+.score-panel.show { display: block; animation: fadeIn 0.5s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.score-emoji { font-size: 50px; margin-bottom: 10px; }
+.score-title { font-family: 'Gaegu', cursive; font-size: 28px; margin-bottom: 6px; }
+.score-num { font-size: 48px; font-weight: 800; margin-bottom: 6px; }
+.score-msg { font-size: 15px; opacity: 0.9; margin-bottom: 20px; }
+.retry-btn {
+  background: white;
+  color: var(--dark-pink);
+  border: none;
+  border-radius: 14px;
+  padding: 12px 28px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.retry-btn:hover { transform: scale(1.05); }
+
+/* TIPS */
+.tips-card {
+  background: #FFFDE7;
+  border: 2px solid #FFD54F;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 20px;
+}
+.tips-title { font-weight: 800; color: #F57F17; margin-bottom: 8px; font-size: 15px; }
+.tips-card ul { padding-left: 18px; }
+.tips-card li { font-size: 13px; color: #555; margin-bottom: 5px; line-height: 1.5; }
+
+/* NAV */
+.ep-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  background: var(--light-pink);
+  border: 2px solid var(--pink);
+  color: var(--dark-pink);
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.nav-btn:hover { background: var(--pink); color: white; transform: translateY(-2px); }
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 11px;
+  color: #aaa;
+  border-top: 1px solid #f0e0f0;
+  margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+  .options-grid { grid-template-columns: 1fr; }
+  .vocab-grid { grid-template-columns: repeat(2, 1fr); }
+  .tf-btns { flex-direction: column; }
+  .fill-row { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="series-badge">🐷 PEPPA PIG · SEASON 1 · EP 23/52</div>
+  <span class="header-emoji">👟✨</span>
+  <h1 class="header-title">New Shoes</h1>
+  <p class="header-sub">페파피그 영어 퀴즈 🎯 영어 실력을 테스트해봐요!</p>
+</header>
+
+<div class="progress-wrap">
+  <span class="progress-text">0 / 8</span>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+  <span class="progress-text" id="scoreLabel">⭐ 0점</span>
+</div>
+
+<div class="container">
+
+  <div class="story-card">
+    <div class="story-label">📖 Episode Story</div>
+    <p class="story-ko">페파가 새 신발을 사러 가요! 어떤 신발을 고를까요?</p>
+    <p class="story-en">Peppa goes shoe shopping! Which new shoes will she choose?</p>
+  </div>
+
+  <div class="vocab-section">
+    <div class="section-title">📚 오늘의 핵심 단어</div>
+    <div class="vocab-grid">
+        <div class="vocab-card">
+          <div class="vocab-en">shoes</div>
+          <div class="vocab-ko">신발</div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">try on</div>
+          <div class="vocab-ko">신어보다</div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">size</div>
+          <div class="vocab-ko">사이즈</div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">fit</div>
+          <div class="vocab-ko">맞다</div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">shop</div>
+          <div class="vocab-ko">가게</div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-en">choose</div>
+          <div class="vocab-ko">고르다</div>
+        </div></div>
+  </div>
+
+  <div class="section-title">🎯 퀴즈 시작! (8문제)</div>
+
+  
+  <div class="question-card" id="q0">
+    <div class="q-badge">Q1 · 객관식</div>
+    <p class="q-text-ko">🇰🇷 페파가 사러 가는 것은?</p>
+    <p class="q-text-en">🇬🇧 What does Peppa go to buy?</p>
+    <div class="options-grid"><button class="option-btn"  onclick="checkMC(this,0)">옷</button>
+<button class="option-btn" data-correct="true" onclick="checkMC(this,0)">신발</button>
+<button class="option-btn"  onclick="checkMC(this,0)">장난감</button>
+<button class="option-btn"  onclick="checkMC(this,0)">책</button>
+</div>
+    <div class="feedback" id="fb0"></div>
+  </div>
+  <div class="question-card" id="q1">
+    <div class="q-badge">Q2 · 객관식</div>
+    <p class="q-text-ko">🇰🇷 'shoes'의 뜻은?</p>
+    <p class="q-text-en">🇬🇧 What does 'shoes' mean?</p>
+    <div class="options-grid"><button class="option-btn"  onclick="checkMC(this,1)">모자</button>
+<button class="option-btn"  onclick="checkMC(this,1)">장갑</button>
+<button class="option-btn" data-correct="true" onclick="checkMC(this,1)">신발</button>
+<button class="option-btn"  onclick="checkMC(this,1)">양말</button>
+</div>
+    <div class="feedback" id="fb1"></div>
+  </div>
+  <div class="question-card" id="q2">
+    <div class="q-badge">Q3 · 참/거짓</div>
+    <p class="q-text-ko">🇰🇷 신발을 살 때 신어봐야 하나요?</p>
+    <p class="q-text-en">🇬🇧 Should you try on shoes before buying?</p>
+    <div class="tf-btns">
+      <button class="tf-btn true-btn" onclick="checkTF(this,2,'true','true')">⭕ True (맞아요)</button>
+      <button class="tf-btn false-btn" onclick="checkTF(this,2,'true','false')">❌ False (아니에요)</button>
+    </div>
+    <div class="feedback" id="fb2"></div>
+  </div>
+  <div class="question-card" id="q3">
+    <div class="q-badge">Q4 · 빈칸 채우기</div>
+    <p class="q-text-ko">🇰🇷 '신발'의 영어: ___</p>
+    <p class="q-text-en">🇬🇧 English for '신발': ___</p>
+    <div class="fill-row">
+      <input class="fill-input" id="fill3" type="text" placeholder="영어로 답을 써보세요..." autocomplete="off" onkeydown="if(event.key==='Enter')checkFill(3,'shoes')">
+      <button class="fill-submit" onclick="checkFill(3,'shoes')">확인 ✅</button>
+    </div>
+    <div class="feedback" id="fb3"></div>
+  </div>
+  <div class="question-card" id="q4">
+    <div class="q-badge">Q5 · 객관식</div>
+    <p class="q-text-ko">🇰🇷 'size'의 뜻은?</p>
+    <p class="q-text-en">🇬🇧 What does 'size' mean?</p>
+    <div class="options-grid"><button class="option-btn"  onclick="checkMC(this,4)">색깔</button>
+<button class="option-btn"  onclick="checkMC(this,4)">무게</button>
+<button class="option-btn" data-correct="true" onclick="checkMC(this,4)">사이즈/크기</button>
+<button class="option-btn"  onclick="checkMC(this,4)">가격</button>
+</div>
+    <div class="feedback" id="fb4"></div>
+  </div>
+  <div class="question-card" id="q5">
+    <div class="q-badge">Q6 · 참/거짓</div>
+    <p class="q-text-ko">🇰🇷 발에 맞는 신발을 사야 하나요?</p>
+    <p class="q-text-en">🇬🇧 Should you buy shoes that fit your feet?</p>
+    <div class="tf-btns">
+      <button class="tf-btn true-btn" onclick="checkTF(this,5,'true','true')">⭕ True (맞아요)</button>
+      <button class="tf-btn false-btn" onclick="checkTF(this,5,'true','false')">❌ False (아니에요)</button>
+    </div>
+    <div class="feedback" id="fb5"></div>
+  </div>
+  <div class="question-card" id="q6">
+    <div class="q-badge">Q7 · 빈칸 채우기</div>
+    <p class="q-text-ko">🇰🇷 '가게'의 영어: ___</p>
+    <p class="q-text-en">🇬🇧 English for '가게': ___</p>
+    <div class="fill-row">
+      <input class="fill-input" id="fill6" type="text" placeholder="영어로 답을 써보세요..." autocomplete="off" onkeydown="if(event.key==='Enter')checkFill(6,'shop')">
+      <button class="fill-submit" onclick="checkFill(6,'shop')">확인 ✅</button>
+    </div>
+    <div class="feedback" id="fb6"></div>
+  </div>
+  <div class="question-card" id="q7">
+    <div class="q-badge">Q8 · 객관식</div>
+    <p class="q-text-ko">🇰🇷 'choose'의 뜻은?</p>
+    <p class="q-text-en">🇬🇧 What does 'choose' mean?</p>
+    <div class="options-grid"><button class="option-btn"  onclick="checkMC(this,7)">사다</button>
+<button class="option-btn" data-correct="true" onclick="checkMC(this,7)">선택하다</button>
+<button class="option-btn"  onclick="checkMC(this,7)">팔다</button>
+<button class="option-btn"  onclick="checkMC(this,7)">버리다</button>
+</div>
+    <div class="feedback" id="fb7"></div>
+  </div>
+
+  <div class="score-panel" id="scorePanel">
+    <div class="score-emoji" id="scoreEmoji">🎉</div>
+    <div class="score-title">퀴즈 완료!</div>
+    <div class="score-num" id="finalScore">0 / 8</div>
+    <div class="score-msg" id="scoreMsg">수고했어요!</div>
+    <button class="retry-btn" onclick="retryQuiz()">🔄 다시 풀기</button>
+  </div>
+
+  <div class="tips-card">
+    <div class="tips-title">💡 학습 팁</div>
+    <ul>
+      <li>오늘의 단어 6개를 큰 소리로 3번씩 읽어봐요! 🗣️</li>
+      <li>틀린 문제는 다시 풀어보고 왜 틀렸는지 생각해봐요. 🤔</li>
+      <li>페파피그 영상을 보면서 오늘 배운 단어를 찾아봐요! 📺</li>
+    </ul>
+  </div>
+
+  <nav class="ep-nav">
+    <a class="nav-btn" href="peppa_s1_ep22_babysitting.html">← EP22: Babysitting</a>
+    <span style="font-size:13px;color:var(--sub);font-weight:700;">EP 23 / 52</span>
+    <a class="nav-btn" href="peppa_s1_ep24_ballet-lessons.html">EP24: Ballet Lessons →</a>
+  </nav>
+
+</div>
+
+<footer>
+  © Peppa Pig is a trademark of Entertainment One UK Ltd. This quiz is for educational purposes only.<br>
+  학습 목적으로 제작된 퀴즈입니다. 상업적 이용 불가.
+</footer>
+
+<script>
+const FB_CORRECT = ['정답! Peppa goes to buy shoes! 👟', '정답! Shoes = 신발 👟', '맞아요! Always try shoes on first! 👟', '정답! Shoes = 신발 👟', '정답! Size = 사이즈/크기 📏', '맞아요! Shoes must fit! 👟', '정답! Shop = 가게 🏪', '정답! Choose = 선택하다 ✅'];
+const FB_WRONG   = ['틀렸어요! 신발(shoes)을 사러 가요!', 'Shoes는 신발이에요!', '틀렸어요! 꼭 신어봐야 해요!', '정답은 shoes!', 'Size는 &#39;사이즈/크기&#39;예요!', '틀렸어요! 발에 맞는 신발을 사야 해요!', '정답은 shop!', 'Choose는 &#39;선택하다&#39;예요!'];
+let answered = new Array(8).fill(false);
+let score = 0;
+
+function updateProgress() {
+  const done = answered.filter(Boolean).length;
+  document.querySelector('.progress-text').textContent = done + ' / 8';
+  document.getElementById('progressBar').style.width = (done/8*100) + '%';
+  document.getElementById('scoreLabel').textContent = '⭐ ' + score + '점';
+  if (done === 8) setTimeout(showScore, 600);
+}
+
+function showFeedback(idx, correct) {
+  const fb = document.getElementById('fb' + idx);
+  fb.className = 'feedback show ' + (correct ? 'correct-fb' : 'wrong-fb');
+  fb.textContent = correct ? FB_CORRECT[idx] : FB_WRONG[idx];
+  document.getElementById('q' + idx).classList.add('answered');
+}
+
+function checkMC(btn, idx) {
+  if (answered[idx]) return;
+  answered[idx] = true;
+  const btns = btn.closest('.options-grid').querySelectorAll('.option-btn');
+  btns.forEach(b => { b.disabled = true; if (b.dataset.correct === 'true') b.classList.add('correct'); });
+  const isCorrect = btn.dataset.correct === 'true';
+  if (!isCorrect) btn.classList.add('wrong'); else score++;
+  showFeedback(idx, isCorrect);
+  updateProgress();
+}
+
+function checkTF(btn, idx, correctVal, chosen) {
+  if (answered[idx]) return;
+  answered[idx] = true;
+  const btns = btn.closest('.tf-btns').querySelectorAll('.tf-btn');
+  btns.forEach(b => b.disabled = true);
+  const isCorrect = (chosen === correctVal);
+  btn.classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
+  if (isCorrect) score++;
+  showFeedback(idx, isCorrect);
+  updateProgress();
+}
+
+function checkFill(idx, answer) {
+  if (answered[idx]) return;
+  const input = document.getElementById('fill' + idx);
+  const val = input.value.trim().toLowerCase();
+  const isCorrect = val === answer.toLowerCase();
+  answered[idx] = true;
+  input.disabled = true;
+  input.classList.add(isCorrect ? 'correct' : 'wrong');
+  document.querySelector('#q' + idx + ' .fill-submit').disabled = true;
+  if (isCorrect) score++;
+  showFeedback(idx, isCorrect);
+  updateProgress();
+}
+
+function showScore() {
+  const panel = document.getElementById('scorePanel');
+  panel.classList.add('show');
+  document.getElementById('finalScore').textContent = score + ' / 8';
+  const emojis = ['😢','😅','🙂','😊','😄','🎉','🌟','🏆','🥇'];
+  document.getElementById('scoreEmoji').textContent = emojis[score] || '🎉';
+  const msgs = ['다시 한번 도전해봐요!','조금만 더 연습해요!','잘하고 있어요!','좋아요!','훌륭해요!','대단해요!','완벽에 가깝네요!','거의 완벽!','완벽해요! 천재!'];
+  document.getElementById('scoreMsg').textContent = msgs[score] || '수고했어요!';
+  panel.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function retryQuiz() {
+  answered = new Array(8).fill(false);
+  score = 0;
+  document.querySelectorAll('.option-btn').forEach(b => { b.disabled=false; b.className='option-btn'; });
+  document.querySelectorAll('.tf-btn').forEach(b => { b.disabled=false; b.className=b.classList.contains('true-btn')?'tf-btn true-btn':'tf-btn false-btn'; });
+  document.querySelectorAll('.fill-input').forEach(i => { i.disabled=false; i.value=''; i.className='fill-input'; });
+  document.querySelectorAll('.fill-submit').forEach(b => b.disabled=false);
+  document.querySelectorAll('.feedback').forEach(f => { f.className='feedback'; f.textContent=''; });
+  document.querySelectorAll('.question-card').forEach(c => c.classList.remove('answered'));
+  document.getElementById('scorePanel').classList.remove('show');
+  document.getElementById('progressBar').style.width='0%';
+  document.querySelector('.progress-text').textContent='0 / 8';
+  document.getElementById('scoreLabel').textContent='⭐ 0점';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
