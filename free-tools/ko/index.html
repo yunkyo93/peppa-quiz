@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소상공인 마진율 &amp; 손익분기점(BEP) 계산기 — 라이트 버전</title>
+<meta name="description" content="판매가·원가·수수료·배송비·고정비를 넣으면 건당 공헌이익, 마진율, 최소 손익분기 판매수량을 바로 계산해 주는 무료 계산기입니다.">
+<style>
+  /* 단독 실행용 배경 (워드프레스 붙여넣기용 코드에서는 빠집니다) */
+  body {
+    margin: 0;
+    padding: 28px 16px 48px;
+    background: #eef2f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+  }
+</style>
+<!-- FRAGMENT-START -->
+<style>
+  .smb-calc {
+    --navy: #12263f;
+    --navy-soft: #1e3b5e;
+    --ink: #18222e;
+    --muted: #64717f;
+    --line: #d9e0e7;
+    --field: #ffffff;
+    --accent: #1f7ae0;
+    --accent-dark: #135aab;
+    --accent-soft: #eaf3fd;
+    --good: #0e8a63;
+    --danger: #b3321e;
+    --bg: #f7f9fb;
+
+    box-sizing: border-box;
+    max-width: 720px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(18, 38, 63, 0.08);
+    overflow: hidden;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    text-align: left;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+  .smb-calc *, .smb-calc *::before, .smb-calc *::after { box-sizing: border-box; }
+
+  .smb-calc__head {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+    color: #ffffff;
+    padding: 26px 26px 24px;
+  }
+  .smb-calc__brand {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: #9ec8f5;
+    margin-bottom: 10px;
+  }
+  .smb-calc__title {
+    margin: 0 0 8px;
+    font-size: 23px;
+    line-height: 1.32;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .smb-calc__lede {
+    margin: 0;
+    font-size: 14.5px;
+    color: #c6d5e6;
+    font-weight: 400;
+  }
+
+  .smb-calc__body { padding: 24px 26px 26px; }
+
+  .smb-calc__section-label {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+
+  .smb-calc__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+  }
+  @media (max-width: 560px) { .smb-calc__grid { grid-template-columns: 1fr; } }
+
+  .smb-calc__field { display: flex; flex-direction: column; gap: 6px; }
+
+  .smb-calc__label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .smb-calc__hint {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+    font-weight: 400;
+  }
+
+  .smb-calc__input-wrap { position: relative; display: flex; align-items: center; }
+  .smb-calc__suffix {
+    position: absolute;
+    right: 12px;
+    font-size: 14px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .smb-calc input[type="text"] {
+    width: 100%;
+    padding: 11px 34px 11px 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .smb-calc input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(31, 122, 224, 0.16);
+  }
+  .smb-calc input.is-invalid {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(179, 50, 30, 0.12);
+  }
+
+  .smb-calc__result {
+    margin-top: 22px;
+    border: 1px solid #cfe0f5;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--accent-soft);
+  }
+  .smb-calc__result-main { padding: 20px 20px 14px; }
+  .smb-calc__result-label {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent-dark);
+  }
+  .smb-calc__result-value {
+    margin: 0;
+    font-size: 36px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .smb-calc__result-sub {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    color: #2b4a6b;
+    font-weight: 500;
+  }
+
+  .smb-calc__grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+    padding: 0 20px 6px;
+  }
+  @media (max-width: 560px) { .smb-calc__grid2 { grid-template-columns: 1fr; } }
+
+  .smb-calc__stat {
+    padding: 12px 0;
+    border-top: 1px dashed #b9d3f0;
+  }
+  .smb-calc__stat-label {
+    margin: 0;
+    font-size: 12.5px;
+    color: #3c5c80;
+    font-weight: 600;
+  }
+  .smb-calc__stat-value {
+    margin: 2px 0 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .smb-calc__stat-value small { font-size: 13px; font-weight: 700; color: #3c5c80; margin-left: 2px; }
+
+  .smb-calc__formula {
+    padding: 10px 20px 8px;
+    font-size: 12.5px;
+    color: #3c5c80;
+    line-height: 1.6;
+    border-top: 1px dashed #b9d3f0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .smb-calc__badge-row { padding: 12px 20px 16px; }
+  .smb-calc__badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #cfe0f5;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent-dark);
+  }
+  .smb-calc__badge.is-good { color: var(--good); border-color: #bfe4d7; background: #f1faf6; }
+  .smb-calc__badge.is-bad { color: var(--danger); border-color: #f0c4bd; background: #fdeeec; }
+
+  .smb-calc__notice {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #fdf3ec;
+    border: 1px solid #f2d4c0;
+    color: #8a4a1c;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .smb-calc__notice--error {
+    background: #fdeeec;
+    border-color: #f0c4bd;
+    color: var(--danger);
+  }
+  .smb-calc__notice[hidden] { display: none; }
+
+  .smb-calc__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .smb-calc__btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 800;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .15s, border-color .15s;
+  }
+  .smb-calc__btn:hover { background: var(--bg); border-color: #c2cedb; }
+  .smb-calc__btn:disabled { opacity: .45; cursor: not-allowed; }
+  .smb-calc__btn--primary { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+  .smb-calc__btn--primary:hover { background: var(--navy-soft); border-color: var(--navy-soft); }
+
+  .smb-calc__note {
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .smb-calc__note strong { color: var(--ink); }
+
+  .smb-calc__cta {
+    margin-top: 22px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg);
+  }
+  .smb-calc__cta h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+  .smb-calc__cta p {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 400;
+  }
+  .smb-calc__cta-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .smb-calc__cta-link {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-decoration: none;
+    line-height: 1.3;
+  }
+  .smb-calc__cta-link:hover { background: var(--accent-dark); color: #ffffff; }
+  .smb-calc__cta-link--ghost {
+    background: #ffffff;
+    color: var(--accent-dark);
+    border: 1px solid #cfe0f5;
+  }
+  .smb-calc__cta-link--ghost:hover { background: #f2f8ff; color: var(--accent-dark); }
+
+  @media print {
+    body * { visibility: hidden !important; }
+    .smb-calc, .smb-calc * { visibility: visible !important; }
+    .smb-calc {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+    }
+    .smb-calc__actions, .smb-calc__cta { display: none !important; }
+  }
+</style>
+
+<div class="smb-calc" id="smb-margin-calc">
+  <header class="smb-calc__head">
+    <span class="smb-calc__brand">무료 계산기 · 라이트 버전</span>
+    <h2 class="smb-calc__title">소상공인·1인사업자<br>마진율 &amp; 손익분기점(BEP) 계산기</h2>
+    <p class="smb-calc__lede">상품 하나를 기준으로, 고정비를 빼기 전 건당 얼마가 남고 월 몇 개를 팔아야 본전인지 확인하세요.</p>
+  </header>
+
+  <div class="smb-calc__body">
+    <p class="smb-calc__section-label">1. 상품 하나의 숫자를 넣어 주세요</p>
+    <div class="smb-calc__grid">
+      <div class="smb-calc__field">
+        <label class="smb-calc__label" for="smb-price">판매가 (개당)</label>
+        <div class="smb-calc__input-wrap">
+          <input id="smb-price" type="text" inputmode="numeric" data-format="num" value="29,000" aria-describedby="smb-price-hint">
+          <span class="smb-calc__suffix">원</span>
+        </div>
+        <span class="smb-calc__hint" id="smb-price-hint">결제 금액 또는 공급가액(부가세 제외) — 원가도 같은 기준으로</span>
+      </div>
+
+      <div class="smb-calc__field">
+        <label class="smb-calc__label" for="smb-cost">원가 (개당)</label>
+        <div class="smb-calc__input-wrap">
+          <input id="smb-cost" type="text" inputmode="numeric" data-format="num" value="9,000" aria-describedby="smb-cost-hint">
+          <span class="smb-calc__suffix">원</span>
+        </div>
+        <span class="smb-calc__hint" id="smb-cost-hint">매입가 또는 제조 원가 (판매가와 같은 기준)</span>
+      </div>
+
+      <div class="smb-calc__field">
+        <label class="smb-calc__label" for="smb-fee">플랫폼 수수료율</label>
+        <div class="smb-calc__input-wrap">
+          <input id="smb-fee" type="text" inputmode="decimal" data-format="num" value="10" aria-describedby="smb-fee-hint">
+          <span class="smb-calc__suffix">%</span>
+        </div>
+        <span class="smb-calc__hint" id="smb-fee-hint">입력한 판매가 기준 · 스마트스토어·쿠팡·배달앱 등</span>
+      </div>
+
+      <div class="smb-calc__field">
+        <label class="smb-calc__label" for="smb-ship">내가 부담하는 배송비 (건당)</label>
+        <div class="smb-calc__input-wrap">
+          <input id="smb-ship" type="text" inputmode="numeric" data-format="num" value="3,000" aria-describedby="smb-ship-hint">
+          <span class="smb-calc__suffix">원</span>
+        </div>
+        <span class="smb-calc__hint" id="smb-ship-hint">무료배송이면 그 비용을 적어 주세요</span>
+      </div>
+
+      <div class="smb-calc__field">
+        <label class="smb-calc__label" for="smb-var">기타 변동비 (건당)</label>
+        <div class="smb-calc__input-wrap">
+          <input id="smb-var" type="text" inputmode="numeric" data-format="num" value="500" aria-describedby="smb-var-hint">
+          <span class="smb-calc__suffix">원</span>
+        </div>
+        <span class="smb-calc__hint" id="smb-var-hint">포장재·결제수수료·광고비 등</span>
+      </div>
+
+      <div class="smb-calc__field">
+        <label class="smb-calc__label" for="smb-fixed">월 고정비</label>
+        <div class="smb-calc__input-wrap">
+          <input id="smb-fixed" type="text" inputmode="numeric" data-format="num" value="1,200,000" aria-describedby="smb-fixed-hint">
+          <span class="smb-calc__suffix">원</span>
+        </div>
+        <span class="smb-calc__hint" id="smb-fixed-hint">임대료·인건비·구독료 등 매달 나가는 돈</span>
+      </div>
+    </div>
+
+    <p class="smb-calc__section-label" style="margin-top:24px;">2. 계산 결과</p>
+
+    <div class="smb-calc__result" role="status" aria-live="polite">
+      <div class="smb-calc__result-main">
+        <p class="smb-calc__result-label">건당 공헌이익 (고정비 차감 전)</p>
+        <p class="smb-calc__result-value" id="smb-profit">13,600원</p>
+        <p class="smb-calc__result-sub" id="smb-profit-sub">한 개를 팔 때마다 13,600원이 남습니다. 여기서 월 고정비를 회수합니다.</p>
+      </div>
+
+      <div class="smb-calc__grid2">
+        <div class="smb-calc__stat">
+          <p class="smb-calc__stat-label">공헌이익률 (마진율)</p>
+          <p class="smb-calc__stat-value" id="smb-margin">46.9<small>%</small></p>
+        </div>
+        <div class="smb-calc__stat">
+          <p class="smb-calc__stat-label">최소 손익분기 판매수량</p>
+          <p class="smb-calc__stat-value" id="smb-bep-qty">89<small>개 / 월</small></p>
+        </div>
+        <div class="smb-calc__stat">
+          <p class="smb-calc__stat-label">손익분기 최소 매출</p>
+          <p class="smb-calc__stat-value" id="smb-bep-sales">2,581,000<small>원</small></p>
+        </div>
+        <div class="smb-calc__stat">
+          <p class="smb-calc__stat-label">수수료로 나가는 돈 (건당)</p>
+          <p class="smb-calc__stat-value" id="smb-fee-out">2,900<small>원</small></p>
+        </div>
+      </div>
+
+      <div class="smb-calc__formula" id="smb-formula">
+        판매가 29,000 − 원가 9,000 − 수수료 2,900 − 배송 3,000 − 기타 500 = <strong>13,600원</strong>
+      </div>
+
+      <div class="smb-calc__badge-row">
+        <span class="smb-calc__badge" id="smb-badge">고정비 차감 전 이익이 나는 구조입니다</span>
+      </div>
+    </div>
+
+    <p class="smb-calc__notice smb-calc__notice--error" id="smb-error" hidden></p>
+    <p class="smb-calc__notice" id="smb-zero-notice" hidden></p>
+
+    <div class="smb-calc__actions">
+      <button type="button" class="smb-calc__btn smb-calc__btn--primary" id="smb-copy">결과 복사</button>
+      <button type="button" class="smb-calc__btn" id="smb-print">인쇄 / PDF 저장</button>
+      <button type="button" class="smb-calc__btn" id="smb-reset">초기화</button>
+    </div>
+
+    <p class="smb-calc__note">
+      <strong>계산 방식.</strong> 건당 공헌이익 = 판매가 − 원가 − 플랫폼 수수료(판매가 × 수수료율) − 내가 부담하는 배송비 − 기타 변동비.
+      공헌이익률(마진율) = 건당 공헌이익 ÷ 판매가 × 100. 최소 손익분기 판매수량 = 월 고정비 ÷ 건당 공헌이익을 올림한 값입니다.
+      이 계산기는 부가가치세를 자동으로 계산하지 않습니다. 일반과세자라면 판매가는 부가세를 뺀 공급가액으로, 원가는 공제 가능한
+      매입세액을 제외한 실제 비용으로 넣는 것을 권장합니다. 공제받지 못하는 부가세는 비용에 포함하세요. 판매가와 원가를 부가세 포함
+      금액으로 함께 넣으면 비율(마진율)은 비슷하게 나오지만 금액은 실제 마진보다 조금 높게 보일 수 있습니다. 간이과세자·면세사업자는
+      본인 과세 유형에 맞게 판단해 주세요. 실제 정산 수수료가 판매가의 몇 %와 다르면 정산서의 수수료 금액을 확인해 보세요.
+      이 계산기는 상품 1개를 반복해서 계산하는 참고용 도구이며, 결과를 저장하거나 누적하지 않습니다.
+    </p>
+
+    <aside class="smb-calc__cta" data-cta-slot="paid">
+      <h3>여러 상품·매일 장부까지 관리하려면</h3>
+      <p>이 계산기는 상품 하나를 그때그때 계산하는 라이트 버전입니다. 상품별 마진, 일일 매출·지출 손익 대시보드, 재고관리까지 관리하려면 <strong>『소상공인 엑셀 자동화 3종』(14,900원)</strong>이 있습니다.</p>
+      <div class="smb-calc__cta-links">
+        <a class="smb-calc__cta-link" href="https://ctee.kr/item/store/117809" target="_blank" rel="noopener">크티에서 보기</a>
+        <a class="smb-calc__cta-link smb-calc__cta-link--ghost" href="https://www.latpeed.com/products/4yN9V" target="_blank" rel="noopener">래피드에서 보기</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('smb-margin-calc');
+  if (!root || root.dataset.bound === '1') return;
+  root.dataset.bound = '1';
+
+  var DEFAULTS = { 'smb-price': '29,000', 'smb-cost': '9,000', 'smb-fee': '10',
+                   'smb-ship': '3,000', 'smb-var': '500', 'smb-fixed': '1,200,000' };
+  var RANGES = {
+    'smb-price': [0, 1000000000, '판매가는 0원 이상이어야 합니다.'],
+    'smb-cost': [0, 1000000000, '원가는 0원 이상이어야 합니다.'],
+    'smb-fee': [0, 100, '플랫폼 수수료율은 0~100% 사이로 입력해 주세요.'],
+    'smb-ship': [0, 100000000, '배송비는 0원 이상이어야 합니다.'],
+    'smb-var': [0, 100000000, '기타 변동비는 0원 이상이어야 합니다.'],
+    'smb-fixed': [0, 1000000000, '월 고정비는 0원 이상이어야 합니다.']
+  };
+
+  var ids = ['smb-price','smb-cost','smb-fee','smb-ship','smb-var','smb-fixed',
+             'smb-profit','smb-profit-sub','smb-margin','smb-bep-qty','smb-bep-sales','smb-fee-out',
+             'smb-formula','smb-badge','smb-error','smb-zero-notice','smb-copy','smb-print','smb-reset'];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+
+  var won = new Intl.NumberFormat('ko-KR');
+  var pctFmt = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 });
+
+  function parseField(input) {
+    var raw = String(input.value || '').trim();
+    if (raw === '') return { value: 0, empty: true };
+    raw = raw.replace(/^[\u20a9$]\s*/, '').replace(/\s*(%|원)\s*$/, '');
+    if (/\s/.test(raw)) return { error: true };
+    // "29000", "29,000", "12.5" 허용 · "1,2,3", "1 2 3", "만원" 거부
+    if (!/^-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/.test(raw)) return { error: true };
+    var n = parseFloat(raw.replace(/,/g, ''));
+    if (!isFinite(n)) return { error: true };
+    return { value: n };
+  }
+
+  function setStat(node, value, unit, formatter) {
+    var f = formatter || won;
+    node.innerHTML = f.format(value) + (unit ? '<small>' + unit + '</small>' : '');
+  }
+
+  function calc() {
+    var problems = [];
+    var v = {};
+    Object.keys(RANGES).forEach(function (id) {
+      var input = el[id];
+      var parsed = parseField(input);
+      var range = RANGES[id];
+      if (parsed.error) {
+        problems.push('숫자만 입력할 수 있습니다. 입력값을 확인해 주세요.');
+        input.classList.add('is-invalid');
+        v[id] = 0;
+        return;
+      }
+      if (!parsed.empty && (parsed.value < range[0] || parsed.value > range[1])) {
+        problems.push(range[2]);
+        input.classList.add('is-invalid');
+      } else {
+        input.classList.remove('is-invalid');
+      }
+      v[id] = Math.max(range[0], parsed.value || 0);
+    });
+
+    var price = v['smb-price'];
+    var cost = v['smb-cost'];
+    var feeRate = v['smb-fee'] / 100;
+    var ship = v['smb-ship'];
+    var variable = v['smb-var'];
+    var fixed = v['smb-fixed'];
+
+    var fee = price * feeRate;
+    var profit = price - cost - fee - ship - variable;
+    var margin = price > 0 ? (profit / price) * 100 : null;
+
+    var bepQty = null;
+    var bepSales = 0;
+    if (profit > 0 && fixed > 0) {
+      bepQty = Math.ceil(fixed / profit);
+      bepSales = bepQty * price;
+    } else if (profit > 0 && fixed === 0) {
+      bepQty = 0;
+      bepSales = 0;
+    }
+
+    el['smb-profit'].textContent = won.format(Math.round(profit)) + '원';
+    if (margin === null) {
+      el['smb-margin'].innerHTML = '—';
+    } else {
+      setStat(el['smb-margin'], Math.round(margin * 10) / 10, '%', pctFmt);
+    }
+    setStat(el['smb-fee-out'], Math.round(fee), '원');
+
+    if (profit > 0) {
+      el['smb-profit-sub'].textContent = '한 개를 팔 때마다 ' + won.format(Math.round(profit)) + '원이 남습니다. 여기서 월 고정비를 회수합니다.';
+      if (fixed === 0) {
+        el['smb-bep-qty'].innerHTML = '0<small>개 / 월</small>';
+        setStat(el['smb-bep-sales'], 0, '원');
+        el['smb-zero-notice'].hidden = false;
+        el['smb-zero-notice'].textContent = '월 고정비가 0원이라 최소 판매수량이 0개입니다. 임대료·구독료 등 매달 나가는 돈을 넣으면 실제 목표 수량이 나옵니다.';
+      } else {
+        setStat(el['smb-bep-qty'], bepQty, '개 / 월');
+        setStat(el['smb-bep-sales'], bepSales, '원');
+        el['smb-zero-notice'].hidden = true;
+      }
+    } else if (profit === 0) {
+      el['smb-profit-sub'].textContent = fixed === 0
+        ? '한 개를 팔아도 남는 돈이 0원이고, 고정비도 없어 어느 판매량에서든 손익이 0원입니다.'
+        : '한 개를 팔아도 남는 돈이 0원입니다.';
+      el['smb-bep-qty'].innerHTML = '—';
+      el['smb-bep-sales'].innerHTML = '—';
+      el['smb-zero-notice'].hidden = false;
+      el['smb-zero-notice'].textContent = fixed > 0
+        ? '건당 공헌이익이 0원이라 판매량을 늘려도 월 고정비 ' + won.format(fixed) + '원을 회수할 수 없습니다. 판매가·원가·수수료를 먼저 조정해 주세요.'
+        : '건당 공헌이익도 0원, 월 고정비도 0원이라 어느 판매량에서든 손익이 0원입니다.';
+    } else {
+      el['smb-profit-sub'].textContent = '한 개를 팔 때마다 ' + won.format(Math.abs(Math.round(profit))) + '원씩 손실이 늘어납니다.';
+      el['smb-bep-qty'].innerHTML = '—';
+      el['smb-bep-sales'].innerHTML = '—';
+      el['smb-zero-notice'].hidden = false;
+      el['smb-zero-notice'].textContent = '건당 공헌이익이 마이너스라 판매할수록 손실이 커집니다. 손익분기점을 계산할 수 없으니 판매가·원가·수수료율을 먼저 조정해 주세요.';
+    }
+
+    el['smb-formula'].innerHTML = '판매가 ' + won.format(price) +
+      ' − 원가 ' + won.format(cost) +
+      ' − 수수료 ' + won.format(Math.round(fee)) +
+      ' − 배송 ' + won.format(ship) +
+      ' − 기타 ' + won.format(variable) +
+      ' = <strong>' + won.format(Math.round(profit)) + '원</strong>';
+
+    var badge = el['smb-badge'];
+    badge.classList.remove('is-good', 'is-bad');
+    if (profit > 0) {
+      badge.textContent = '고정비 차감 전 이익이 나는 구조입니다';
+      badge.classList.add('is-good');
+    } else if (profit === 0 && fixed === 0) {
+      badge.textContent = '공헌이익·고정비 모두 0원 · 손익 0원';
+      badge.classList.add('is-bad');
+    } else if (profit === 0) {
+      badge.textContent = '건당 공헌이익 0원 · 판매량으로 회수 불가';
+      badge.classList.add('is-bad');
+    } else {
+      badge.textContent = '판매할수록 손실이 커지는 구조입니다';
+      badge.classList.add('is-bad');
+    }
+
+    if (problems.length) {
+      el['smb-error'].hidden = false;
+      el['smb-error'].textContent = problems[0];
+      el['smb-profit'].textContent = '—';
+      el['smb-profit-sub'].textContent = '입력값을 확인해 주세요.';
+      ['smb-margin','smb-bep-qty','smb-bep-sales','smb-fee-out'].forEach(function (id) {
+        el[id].innerHTML = '—';
+      });
+      el['smb-formula'].textContent = '입력값에 오류가 있어 계산 결과를 표시하지 않습니다.';
+      el['smb-badge'].textContent = '입력값 확인 필요';
+      el['smb-badge'].classList.remove('is-good');
+      el['smb-badge'].classList.add('is-bad');
+      el['smb-copy'].disabled = true;
+      el['smb-print'].disabled = true;
+      el['smb-zero-notice'].hidden = true;
+    } else {
+      el['smb-error'].hidden = true;
+      el['smb-copy'].disabled = false;
+      el['smb-print'].disabled = false;
+    }
+
+    return { price: price, cost: cost, fee: fee, ship: ship, variable: variable, fixed: fixed,
+             profit: profit, margin: margin, bepQty: bepQty, bepSales: bepSales };
+  }
+
+  function tidy(input) {
+    var raw = String(input.value || '');
+    if (raw === '') return;
+    var parsed = parseField(input);
+    if (parsed.error) return;
+    input.value = won.format(parsed.value);
+  }
+
+  function summary(r) {
+    var feePercent = r.price > 0 ? pctFmt.format(r.fee / r.price * 100) : '—';
+    var marginText = r.margin === null ? '계산 불가(판매가 0원)' : pctFmt.format(Math.round(r.margin * 10) / 10) + '%';
+    var bepText;
+    if (r.profit > 0 && r.fixed > 0) {
+      bepText = '월 ' + won.format(r.bepQty) + '개 (최소 매출 ' + won.format(r.bepSales) + '원)';
+    } else if (r.profit > 0 && r.fixed === 0) {
+      bepText = '0개 (월 고정비 0원)';
+    } else {
+      bepText = '계산 불가';
+    }
+    return [
+      '마진율·손익분기점 계산 결과',
+      '판매가 ' + won.format(r.price) + '원 / 원가 ' + won.format(r.cost) + '원 / 수수료율 ' + feePercent + '%',
+      '건당 공헌이익: ' + won.format(Math.round(r.profit)) + '원',
+      '공헌이익률(마진율): ' + marginText,
+      '최소 손익분기 판매수량: ' + bepText,
+      '월 고정비: ' + won.format(r.fixed) + '원'
+    ].join('\n');
+  }
+
+  Object.keys(DEFAULTS).forEach(function (id) {
+    var input = el[id];
+    input.addEventListener('input', calc);
+    input.addEventListener('blur', function () { tidy(input); calc(); });
+  });
+
+  el['smb-reset'].addEventListener('click', function () {
+    Object.keys(DEFAULTS).forEach(function (id) { el[id].value = DEFAULTS[id]; });
+    calc();
+  });
+
+  el['smb-print'].addEventListener('click', function () { window.print(); });
+
+  el['smb-copy'].addEventListener('click', function () {
+    var text = summary(calc());
+    var done = function () {
+      var old = el['smb-copy'].textContent;
+      el['smb-copy'].textContent = '복사됨!';
+      setTimeout(function () { el['smb-copy'].textContent = old; }, 1600);
+    };
+    var fail = function () {
+      var old = el['smb-copy'].textContent;
+      el['smb-copy'].textContent = '직접 선택해 주세요';
+      setTimeout(function () { el['smb-copy'].textContent = old; }, 2000);
+    };
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) { done(); } else { fail(); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  calc();
+})();
+</script>
+<!-- FRAGMENT-END -->
+</body>
+</html>

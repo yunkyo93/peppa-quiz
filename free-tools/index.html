@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 계산기 · Free Tools</title>
+<meta name="description" content="설치·회원가입 없이 브라우저에서 바로 쓰는 무료 계산기 모음. 소상공인 마진율·손익분기점 계산기(한국어), 2027 부업 세금 적립 계산기(영어).">
+<style>
+  :root { --navy:#12263f; --navy-soft:#1e3b5e; --line:#d9e0e7; --muted:#64717f; --accent:#1f7ae0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 16px 56px; background: #eef2f7; color: #18222e;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.55; word-break: keep-all;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; color: var(--navy); }
+  .lede { margin: 0 0 28px; color: var(--muted); font-size: 15px; }
+  .cards { display: grid; gap: 16px; }
+  .card {
+    display: block; text-decoration: none; color: inherit; background: #fff;
+    border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px;
+    box-shadow: 0 8px 24px rgba(18,38,63,.06); transition: box-shadow .15s ease, transform .15s ease;
+  }
+  .card:hover { box-shadow: 0 12px 32px rgba(18,38,63,.12); transform: translateY(-1px); }
+  .card__tag { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--accent); }
+  .card__title { margin: 6px 0 6px; font-size: 19px; font-weight: 800; color: var(--navy); }
+  .card__desc { margin: 0; font-size: 14.5px; color: var(--muted); }
+  footer { margin-top: 30px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>무료 계산기</h1>
+  <p class="lede">설치도 회원가입도 없이 브라우저에서 바로 쓰는 계산기입니다. 숫자를 바꾸면 결과가 바로 바뀝니다.</p>
+
+  <div class="cards">
+    <a class="card" href="./ko/">
+      <span class="card__tag">한국어 · 소상공인</span>
+      <div class="card__title">마진율 &amp; 손익분기점(BEP) 계산기</div>
+      <p class="card__desc">판매가·원가·플랫폼 수수료·배송비·월 고정비를 넣으면 건당 공헌이익, 마진율, 최소 손익분기 판매수량을 계산합니다.</p>
+    </a>
+    <a class="card" href="./en/">
+      <span class="card__tag">English · Side hustle</span>
+      <div class="card__title">2027 Side-Hustle Tax Reserve Calculator</div>
+      <p class="card__desc">Estimate self-employment, federal and state tax on monthly side-hustle profit, including the Social Security wage base with W-2 wages.</p>
+    </a>
+  </div>
+
+  <footer>계산 결과는 참고용 추정치입니다. 세금·회계 판단은 세무사 등 전문가와 확인하세요.</footer>
+</div>
+</body>
+</html>

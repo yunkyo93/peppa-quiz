@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Side-Hustle Tax Reserve Calculator — WealthPathly</title>
+<meta name="description" content="Free one-page calculator: estimate how much of this month's side-hustle profit to set aside for 2027 self-employment tax, federal income tax, and state tax.">
+<style>
+  /* Standalone page chrome (removed from the WordPress snippet) */
+  :root { color-scheme: light; }
+  body {
+    margin: 0;
+    padding: 28px 16px 48px;
+    background: #eef2f6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+</style>
+<!-- FRAGMENT-START -->
+<style>
+  .wpt-calc {
+    --navy: #10263f;
+    --navy-soft: #1d3a5c;
+    --ink: #16202b;
+    --muted: #5d6b7a;
+    --line: #d8e0e8;
+    --field: #ffffff;
+    --accent: #0f9d76;
+    --accent-dark: #0a7a5b;
+    --accent-soft: #e6f6f0;
+    --danger: #b3321e;
+    --bg: #f7f9fb;
+
+    box-sizing: border-box;
+    max-width: 720px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(16, 38, 63, 0.08);
+    overflow: hidden;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: left;
+  }
+  .wpt-calc *, .wpt-calc *::before, .wpt-calc *::after { box-sizing: border-box; }
+
+  .wpt-calc__head {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+    color: #ffffff;
+    padding: 26px 26px 24px;
+  }
+  .wpt-calc__brand {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #8fe0c6;
+    margin-bottom: 10px;
+  }
+  .wpt-calc__title {
+    margin: 0 0 8px;
+    font-size: 24px;
+    line-height: 1.25;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+  }
+  .wpt-calc__lede {
+    margin: 0;
+    font-size: 14.5px;
+    color: #c7d5e4;
+  }
+
+  .wpt-calc__body { padding: 24px 26px 26px; }
+
+  .wpt-calc__section-label {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .wpt-calc__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 560px) { .wpt-calc__grid { grid-template-columns: 1fr; } }
+
+  .wpt-calc__field { display: flex; flex-direction: column; gap: 6px; }
+  .wpt-calc__field--full { grid-column: 1 / -1; }
+
+  .wpt-calc__label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .wpt-calc__hint {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .wpt-calc__input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .wpt-calc__prefix, .wpt-calc__suffix {
+    position: absolute;
+    font-size: 14px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .wpt-calc__prefix { left: 12px; }
+  .wpt-calc__suffix { right: 12px; }
+
+  .wpt-calc input[type="text"] {
+    width: 100%;
+    padding: 11px 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .wpt-calc .has-prefix input { padding-left: 26px; }
+  .wpt-calc .has-suffix input { padding-right: 30px; }
+  .wpt-calc input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 157, 118, 0.18);
+  }
+  .wpt-calc input.is-invalid {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(179, 50, 30, 0.12);
+  }
+
+  .wpt-calc__result {
+    margin-top: 22px;
+    border: 1px solid #cfe9e0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--accent-soft);
+  }
+  .wpt-calc__result-main { padding: 20px 20px 16px; }
+  .wpt-calc__result-label {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    letter-spacing: 0.02em;
+  }
+  .wpt-calc__result-value {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .wpt-calc__result-sub {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    color: #2e5a4c;
+  }
+
+  .wpt-calc__breakdown {
+    margin: 0;
+    padding: 0 20px 4px;
+    list-style: none;
+    font-size: 14px;
+  }
+  .wpt-calc__breakdown li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-top: 1px dashed #bfe0d4;
+    color: #244a3e;
+  }
+  .wpt-calc__breakdown li strong { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .wpt-calc__breakdown li.is-total { color: var(--navy); font-weight: 700; }
+  .wpt-calc__breakdown li.is-group {
+    border-top: 1px solid #bfe0d4;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4a7a68;
+    padding-bottom: 2px;
+  }
+
+  .wpt-calc__result-foot {
+    padding: 12px 20px 16px;
+    font-size: 13px;
+    color: #2e5a4c;
+  }
+  .wpt-calc__pill {
+    display: inline-block;
+    padding: 3px 9px;
+    margin-right: 6px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #bfe0d4;
+    font-weight: 700;
+    color: var(--accent-dark);
+    font-size: 12px;
+  }
+
+  .wpt-calc__notice {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #fdf3ec;
+    border: 1px solid #f2d4c0;
+    color: #8a4a1c;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .wpt-calc__notice--error {
+    background: #fdeeec;
+    border-color: #f0c4bd;
+    color: var(--danger);
+  }
+  .wpt-calc__notice[hidden] { display: none; }
+
+  .wpt-calc__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .wpt-calc__btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .15s, border-color .15s;
+  }
+  .wpt-calc__btn:hover { background: var(--bg); border-color: #c2cedb; }
+  .wpt-calc__btn:disabled { opacity: .45; cursor: not-allowed; }
+  .wpt-calc__btn--primary { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+  .wpt-calc__btn--primary:hover { background: var(--navy-soft); border-color: var(--navy-soft); }
+
+  .wpt-calc__note {
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .wpt-calc__note strong { color: var(--ink); }
+
+  .wpt-calc__cta {
+    margin-top: 22px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg);
+  }
+  .wpt-calc__cta[hidden] { display: none; }
+  .wpt-calc__cta h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .wpt-calc__cta p {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .wpt-calc__cta-link {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 1px;
+  }
+
+  @media print {
+    body * { visibility: hidden !important; }
+    .wpt-calc, .wpt-calc * { visibility: visible !important; }
+    .wpt-calc {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+    }
+    .wpt-calc__actions, .wpt-calc__cta { display: none !important; }
+  }
+</style>
+
+<div class="wpt-calc" id="wpt-tax-calc">
+  <header class="wpt-calc__head">
+    <span class="wpt-calc__brand">WealthPathly · Free Tool</span>
+    <h2 class="wpt-calc__title">2027 Side-Hustle Tax Reserve Calculator</h2>
+    <p class="wpt-calc__lede">One quick estimate: how much of this month's side-hustle profit to set aside for taxes.</p>
+  </header>
+
+  <div class="wpt-calc__body">
+    <p class="wpt-calc__section-label">1. This month's numbers</p>
+    <div class="wpt-calc__grid">
+      <div class="wpt-calc__field">
+        <label class="wpt-calc__label" for="wpt-income">Side-hustle income (before expenses)</label>
+        <div class="wpt-calc__input-wrap has-prefix">
+          <span class="wpt-calc__prefix">$</span>
+          <input id="wpt-income" type="text" inputmode="decimal" data-format="usd" value="2,000" aria-describedby="wpt-income-hint">
+        </div>
+        <span class="wpt-calc__hint" id="wpt-income-hint">Everything you invoiced or collected this month.</span>
+      </div>
+
+      <div class="wpt-calc__field">
+        <label class="wpt-calc__label" for="wpt-expenses">Business expenses</label>
+        <div class="wpt-calc__input-wrap has-prefix">
+          <span class="wpt-calc__prefix">$</span>
+          <input id="wpt-expenses" type="text" inputmode="decimal" data-format="usd" value="300" aria-describedby="wpt-expenses-hint">
+        </div>
+        <span class="wpt-calc__hint" id="wpt-expenses-hint">Software, supplies, fees, ads, mileage.</span>
+      </div>
+
+      <div class="wpt-calc__field">
+        <label class="wpt-calc__label" for="wpt-fed">Marginal federal rate</label>
+        <div class="wpt-calc__input-wrap has-suffix">
+          <input id="wpt-fed" type="text" inputmode="decimal" data-format="num" value="22" aria-describedby="wpt-fed-hint">
+          <span class="wpt-calc__suffix">%</span>
+        </div>
+        <span class="wpt-calc__hint" id="wpt-fed-hint">The bracket your extra income falls into. 12–24% is common.</span>
+      </div>
+
+      <div class="wpt-calc__field">
+        <label class="wpt-calc__label" for="wpt-state">State tax rate</label>
+        <div class="wpt-calc__input-wrap has-suffix">
+          <input id="wpt-state" type="text" inputmode="decimal" data-format="num" value="5" aria-describedby="wpt-state-hint">
+          <span class="wpt-calc__suffix">%</span>
+        </div>
+        <span class="wpt-calc__hint" id="wpt-state-hint">A simplified rate. Use 0 if your state has no income tax.</span>
+      </div>
+
+      <div class="wpt-calc__field wpt-calc__field--full">
+        <label class="wpt-calc__label" for="wpt-w2">W-2 wages subject to Social Security (optional)</label>
+        <div class="wpt-calc__input-wrap has-prefix">
+          <span class="wpt-calc__prefix">$</span>
+          <input id="wpt-w2" type="text" inputmode="decimal" data-format="usd" value="0" aria-describedby="wpt-w2-hint">
+        </div>
+        <span class="wpt-calc__hint" id="wpt-w2-hint">Your expected annual Social Security taxable wages from a job. They count toward the $192,300 cap, so only the remaining room is taxed for Social Security.</span>
+      </div>
+    </div>
+
+    <p class="wpt-calc__section-label" style="margin-top:22px;">2. Your estimate</p>
+
+    <div class="wpt-calc__result" role="status" aria-live="polite">
+      <div class="wpt-calc__result-main">
+        <p class="wpt-calc__result-label">Set aside this month</p>
+        <p class="wpt-calc__result-value" id="wpt-setaside">$673</p>
+        <p class="wpt-calc__result-sub" id="wpt-rate-line">That is 39.6% of your $1,700 net profit.</p>
+      </div>
+      <ul class="wpt-calc__breakdown">
+        <li><span>Net profit (income − expenses)</span><strong id="wpt-net">$1,700</strong></li>
+        <li><span>Self-employment tax</span><strong id="wpt-se-out">$240</strong></li>
+        <li><span>Federal income tax</span><strong id="wpt-fed-out">$348</strong></li>
+        <li><span>State income tax (simplified)</span><strong id="wpt-state-out">$85</strong></li>
+        <li><span>Keep after reserving</span><strong id="wpt-keep">$1,027</strong></li>
+        <li class="is-group">3-month reserve</li>
+        <li><span>Federal (SE + income tax)</span><strong id="wpt-q-fed">$1,765</strong></li>
+        <li><span>State</span><strong id="wpt-q-state">$255</strong></li>
+      </ul>
+      <div class="wpt-calc__result-foot">
+        <span class="wpt-calc__pill" id="wpt-effective">39.6%</span><span id="wpt-effective-note">effective reserve rate on profit</span>
+      </div>
+    </div>
+
+    <p class="wpt-calc__notice wpt-calc__notice--error" id="wpt-error" hidden></p>
+    <p class="wpt-calc__notice" id="wpt-zero-notice" hidden></p>
+
+    <div class="wpt-calc__actions">
+      <button type="button" class="wpt-calc__btn wpt-calc__btn--primary" id="wpt-copy">Copy result</button>
+      <button type="button" class="wpt-calc__btn" id="wpt-print">Print / Save PDF</button>
+      <button type="button" class="wpt-calc__btn" id="wpt-reset">Reset</button>
+    </div>
+
+    <p class="wpt-calc__note">
+      <strong>How this is calculated.</strong> Net profit = income − expenses, annualized by multiplying by 12.
+      Self-employment tax is 12.4% Social Security (on 92.35% of profit, up to the 2027 wage base of $192,300 less any W-2 wages)
+      plus 2.9% Medicare, and it starts once annualized net earnings reach $400. Federal income tax uses your marginal rate
+      on profit after the one-half self-employment tax deduction. State tax is a simplified flat estimate — real state and
+      local rules differ. The 0.9% Additional Medicare Tax above $200,000 ($250,000 married filing jointly, $125,000 married filing separately) is not included.
+      This is an estimate, not tax advice. Estimated payments cover federal tax and are generally due April 15, June 15,
+      September 15, 2027, and January 18, 2028.
+    </p>
+
+    <!-- CTA: set the href to the paid product; while it is a placeholder the block stays hidden -->
+    <aside class="wpt-calc__cta" data-cta-slot="paid" id="wpt-cta" hidden>
+      <h3>Want the whole year, not one month?</h3>
+      <p>This free tool is a one-off estimate. The paid kit handles 13-week cash flow, quarterly set-asides and an annual dashboard in one workbook.</p>
+      <a class="wpt-calc__cta-link" href="#REPLACE_WITH_PAID_PRODUCT_URL" id="wpt-cta-link">See the full cash-flow system →</a>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('wpt-tax-calc');
+  if (!root || root.dataset.bound === '1') return;
+  root.dataset.bound = '1';
+
+  var SS_WAGE_BASE_2027 = 192300;
+  var SE_MIN_ANNUAL = 400;
+  var DEFAULTS = { 'wpt-income': '2,000', 'wpt-expenses': '300', 'wpt-fed': '22', 'wpt-state': '5', 'wpt-w2': '0' };
+  var RANGES = { 'wpt-fed': [0, 37, 'Federal rate must be between 0 and 37%.'],
+                 'wpt-state': [0, 15, 'State rate must be between 0 and 15%.'],
+                 'wpt-income': [0, 100000000, 'Income cannot be negative.'],
+                 'wpt-expenses': [0, 100000000, 'Expenses cannot be negative.'],
+                 'wpt-w2': [0, 100000000, 'W-2 wages cannot be negative.'] };
+
+  var el = {};
+  ['wpt-income','wpt-expenses','wpt-fed','wpt-state','wpt-w2','wpt-setaside','wpt-rate-line','wpt-net',
+   'wpt-se-out','wpt-fed-out','wpt-state-out','wpt-keep','wpt-q-fed','wpt-q-state','wpt-effective',
+   'wpt-effective-note','wpt-error','wpt-zero-notice','wpt-copy','wpt-print','wpt-reset','wpt-cta','wpt-cta-link'
+  ].forEach(function (id) { el[id] = document.getElementById(id); });
+
+  var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  var money = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+  var pct = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+
+  // Returns {value} for a well-formed number, or {error} when the field holds something else.
+  function parseField(input) {
+    var raw = String(input.value || '').trim();
+    if (raw === '') return { value: 0, empty: true };
+    raw = raw.replace(/^[$\u20a9]\s*/, '').replace(/\s*(%)\s*$/, '');
+    if (/\s/.test(raw)) return { error: true };
+    // Accept "2000", "2,000" and "12.5"; reject "1,2,3", "12abc", "1 2 3".
+    if (!/^-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/.test(raw)) return { error: true };
+    var n = parseFloat(raw.replace(/,/g, ''));
+    if (!isFinite(n)) return { error: true };
+    return { value: n };
+  }
+
+  function calc() {
+    var problems = [];
+    var vals = {};
+    Object.keys(RANGES).forEach(function (id) {
+      var input = el[id];
+      var parsed = parseField(input);
+      if (parsed.error) {
+        problems.push('Only numbers are allowed — check "' + input.id.replace('wpt-', '') + '".');
+        input.classList.add('is-invalid');
+        vals[id] = 0;
+        return;
+      }
+      var range = RANGES[id];
+      if (!parsed.empty && (parsed.value < range[0] || parsed.value > range[1])) {
+        problems.push(range[2]);
+        input.classList.add('is-invalid');
+      } else {
+        input.classList.remove('is-invalid');
+      }
+      vals[id] = Math.max(range[0], parsed.value || 0);
+    });
+
+    var income = vals['wpt-income'];
+    var expenses = vals['wpt-expenses'];
+    var fedRate = vals['wpt-fed'] / 100;
+    var stateRate = vals['wpt-state'] / 100;
+    var w2 = vals['wpt-w2'];
+
+    var profit = income - expenses;              // can be negative
+    var taxable = Math.max(0, profit);           // tax is never negative
+
+    var seAnnualBase = taxable * 12 * 0.9235;
+    var seMonthly = 0;
+    if (seAnnualBase >= SE_MIN_ANNUAL) {
+      var remainingSS = Math.max(0, SS_WAGE_BASE_2027 - w2);
+      var ss = Math.min(seAnnualBase, remainingSS) * 0.124;
+      var medicare = seAnnualBase * 0.029;
+      seMonthly = (ss + medicare) / 12;
+    }
+
+    var fedTax = Math.max(0, taxable - seMonthly / 2) * fedRate;
+    var stateTax = taxable * stateRate;
+    var federalReserve = seMonthly + fedTax;
+    var total = federalReserve + stateTax;
+    var keep = profit - total;
+    var rate = profit > 0 ? (total / profit) * 100 : 0;
+
+    el['wpt-setaside'].textContent = usd.format(Math.round(total));
+    el['wpt-net'].textContent = profit < 0
+      ? '−' + usd.format(Math.abs(Math.round(profit))) + ' (loss)'
+      : usd.format(Math.round(profit));
+    el['wpt-se-out'].textContent = usd.format(Math.round(seMonthly));
+    el['wpt-fed-out'].textContent = usd.format(Math.round(fedTax));
+    el['wpt-state-out'].textContent = usd.format(Math.round(stateTax));
+    el['wpt-keep'].textContent = keep < 0
+      ? '−' + usd.format(Math.abs(Math.round(keep)))
+      : usd.format(Math.round(keep));
+    el['wpt-q-fed'].textContent = usd.format(Math.round(federalReserve * 3));
+    el['wpt-q-state'].textContent = usd.format(Math.round(stateTax * 3));
+    el['wpt-effective'].textContent = profit > 0 ? pct.format(rate) + '%' : '—';
+    el['wpt-rate-line'].textContent = profit > 0
+      ? 'That is ' + pct.format(rate) + '% of your ' + usd.format(Math.round(profit)) + ' net profit.'
+      : 'No profit this month, so there is nothing to reserve.';
+
+    // Error banner — while an input is invalid, the numbers are not shown or exported
+    if (problems.length) {
+      el['wpt-error'].hidden = false;
+      el['wpt-error'].textContent = problems[0];
+      ['wpt-setaside','wpt-net','wpt-se-out','wpt-fed-out','wpt-state-out','wpt-keep','wpt-q-fed','wpt-q-state','wpt-effective'].forEach(function (id) {
+        el[id].textContent = '—';
+      });
+      el['wpt-rate-line'].textContent = 'Fix the highlighted fields to see your reserve.';
+      el['wpt-effective-note'].textContent = '';
+      el['wpt-copy'].disabled = true;
+      el['wpt-print'].disabled = true;
+      el['wpt-zero-notice'].hidden = true;
+    } else {
+      el['wpt-error'].hidden = true;
+      el['wpt-copy'].disabled = false;
+      el['wpt-print'].disabled = false;
+    }
+
+    // Contextual note
+    var note = el['wpt-zero-notice'];
+    if (profit < 0) {
+      note.hidden = false;
+      note.textContent = 'A loss of ' + usd.format(Math.abs(Math.round(profit))) + ' this month. No tax to reserve; a business loss may reduce your annual taxable income, subject to tax rules.';
+    } else if (profit === 0) {
+      note.hidden = false;
+      note.textContent = 'Income exactly matches expenses, so there is no profit to tax this month.';
+    } else if (total > profit) {
+      note.hidden = false;
+      note.textContent = 'The reserve is larger than this month\'s profit — check the tax rates you entered.';
+    } else {
+      note.hidden = true;
+    }
+
+    return { income: income, expenses: expenses, profit: profit, se: seMonthly, fed: fedTax,
+             state: stateTax, federal: federalReserve, total: total, keep: keep, rate: rate };
+  }
+
+  function summary(r) {
+    return [
+      '2027 Side-Hustle Tax Reserve (WealthPathly)',
+      'Income: ' + usd.format(Math.round(r.income)) + ' | Expenses: ' + usd.format(Math.round(r.expenses)),
+      'Net profit: ' + usd.format(Math.round(r.profit)),
+      'Set aside: ' + usd.format(Math.round(r.total)) + ' (' + pct.format(r.rate) + '% of profit)',
+      '  Self-employment tax: ' + usd.format(Math.round(r.se)),
+      '  Federal income tax: ' + usd.format(Math.round(r.fed)),
+      '  State income tax (simplified): ' + usd.format(Math.round(r.state)),
+      'Keep after reserving: ' + usd.format(Math.round(r.keep)),
+      '3-month reserve — federal: ' + usd.format(Math.round(r.federal * 3)) + ' / state: ' + usd.format(Math.round(r.state * 3)),
+      'Estimate only. Federal estimated payments: Apr 15, Jun 15, Sep 15 2027, Jan 18 2028.'
+    ].join('\n');
+  }
+
+  function tidy(input) {
+    var raw = String(input.value || '');
+    if (raw === '') return;
+    var parsed = parseField(input);
+    if (parsed.error) return;
+    input.value = new Intl.NumberFormat('en-US', {
+      maximumFractionDigits: 2
+    }).format(parsed.value);
+  }
+
+  Object.keys(DEFAULTS).forEach(function (id) {
+    var input = el[id];
+    input.addEventListener('input', calc);
+    input.addEventListener('blur', function () { tidy(input); calc(); });
+  });
+
+  el['wpt-reset'].addEventListener('click', function () {
+    Object.keys(DEFAULTS).forEach(function (id) { el[id].value = DEFAULTS[id]; });
+    calc();
+  });
+
+  el['wpt-print'].addEventListener('click', function () { window.print(); });
+
+  el['wpt-copy'].addEventListener('click', function () {
+    var text = summary(calc());
+    var done = function () {
+      var old = el['wpt-copy'].textContent;
+      el['wpt-copy'].textContent = 'Copied!';
+      setTimeout(function () { el['wpt-copy'].textContent = old; }, 1600);
+    };
+    var fail = function () {
+      var old = el['wpt-copy'].textContent;
+      el['wpt-copy'].textContent = 'Press Ctrl+C';
+      setTimeout(function () { el['wpt-copy'].textContent = old; }, 2000);
+    };
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) { done(); } else { fail(); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  // Keep a placeholder CTA out of the page until a real product link is set.
+  var ctaHref = el['wpt-cta-link'].getAttribute('href') || '';
+  if (ctaHref.indexOf('REPLACE_WITH') === -1 && ctaHref !== '#') {
+    el['wpt-cta'].hidden = false;
+  }
+
+  calc();
+})();
+</script>
+<!-- FRAGMENT-END -->
+</body>
+</html>
